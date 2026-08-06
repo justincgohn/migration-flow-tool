@@ -7,3 +7,15 @@ data/raw/
 # Editor files
 *.swp
 *.swo
+
+# Sensitive files — never commit credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+token*.json
+secrets.toml
+service-account*.json
