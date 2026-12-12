@@ -2,8 +2,8 @@
 Process IRS SOI Migration Data into JSON for web app.
 
 Reads:
-- countyinflow2122.csv (where people came FROM)
-- countyoutflow2122.csv (where people went TO)
+- countyinflow2324.csv (where people came FROM)
+- countyoutflow2324.csv (where people went TO)
 - fips_county_lookup.txt (FIPS code to county name mapping)
 
 Outputs:
@@ -65,10 +65,10 @@ def get_county_name(fips_lookup, state_fips, county_fips):
 
 def process_outflow(fips_lookup):
     """Process outflow data (where people are going TO from each county)."""
-    outflow_file = RAW_DIR / "countyoutflow2122.csv"
+    outflow_file = RAW_DIR / "countyoutflow2324.csv"
     county_data = defaultdict(lambda: {'outflows': [], 'total_out': 0, 'total_out_agi': 0})
 
-    with open(outflow_file, 'r', encoding='latin-1') as f:
+    with open(outflow_file, 'r', encoding='utf-8-sig') as f:
         reader = csv.DictReader(f)
         for row in reader:
             origin_state = int(row['y1_statefips'])
@@ -132,10 +132,10 @@ def process_outflow(fips_lookup):
 
 def process_inflow(fips_lookup):
     """Process inflow data (where people are coming FROM to each county)."""
-    inflow_file = RAW_DIR / "countyinflow2122.csv"
+    inflow_file = RAW_DIR / "countyinflow2324.csv"
     county_data = defaultdict(lambda: {'inflows': [], 'total_in': 0, 'total_in_agi': 0})
 
-    with open(inflow_file, 'r', encoding='latin-1') as f:
+    with open(inflow_file, 'r', encoding='utf-8-sig') as f:
         reader = csv.DictReader(f)
         for row in reader:
             origin_state = int(row['y1_statefips'])
@@ -222,7 +222,7 @@ def merge_and_output(fips_lookup, outflow_data, inflow_data):
             'state': county_info['state'],
             'county': county_info['county'],
             'fips': key,
-            'year': '2021-2022',
+            'year': '2023-2024',
             'outflows': out_data.get('outflows', [])[:10],  # Top 10 for display
             'inflows': in_data.get('inflows', [])[:10],     # Top 10 for display
             'summary': {
