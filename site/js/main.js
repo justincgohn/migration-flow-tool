@@ -129,11 +129,11 @@ async function start() {
       drawFlows();
       updateCite();
       if (how.push) pushUrl();
-      if (fresh) {
-        scrollTo(detailEl);
-        const h = detail.heading(detailEl);
-        if (h && how.focus) h.focus({ preventScroll: true });
-      }
+      if (fresh) scrollTo(detailEl);
+      // Search is the keyboard path, so focus moves even when the county
+      // was already open.
+      const h = detail.heading(detailEl);
+      if (h && how.focus) h.focus({ preventScroll: true });
     }
 
     function clearSelection(how = { push: true, focus: true }) {

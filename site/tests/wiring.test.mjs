@@ -39,7 +39,12 @@ test("every select is followed by a flow redraw, including clear", () => {
   assert.match(main, /map\.select\(null\);\s*map\.showFlows\(\[\], flow\)/);
 });
 
-test("a search pick moves focus to the detail heading", () => {
-  assert.match(main, /detail\.heading\(detailEl\)/);
-  assert.match(main, /\.focus\(/);
+test("a search pick moves focus to the detail heading, even for the open county", () => {
+  // main.js cannot be imported without a DOM, so check the select() source:
+  // the heading focus is guarded by how.focus only, never by "fresh".
+  const body = main.slice(main.indexOf("function select("), main.indexOf("function clearSelection("));
+  assert.match(body, /const h = detail\.heading\(detailEl\);\s*if \(h && how\.focus\) h\.focus\(/);
+  assert.doesNotMatch(body, /if \(fresh\)[^;]*\bfocus\(/);
+  assert.doesNotMatch(body, /if \(fresh\) \{[^}]*focus/);
+  assert.match(main, /onSelect: \(k\) => select\(k\)/);
 });
