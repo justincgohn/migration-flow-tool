@@ -38,8 +38,266 @@
       </header>
 
       <div class="prose">
-        <p>This page will say how every figure on the Migration Flow Tool is built. The full text is written in a later step.</p>
-        <p>The same text is kept in <a href="https://github.com/justincgohn/migration-flow-tool/blob/main/docs/methodology.md">docs/methodology.md</a> in the code repository.</p>
+        <p>This page says how every figure on the Migration Flow Tool is built. It is written for appraisers, planners, brokers and reporters who need to cite a figure and defend it.</p>
+        <p>The same text is kept in <a href="https://github.com/justincgohn/migration-flow-tool/blob/main/docs/methodology.md">docs/methodology.md</a> in the code repository. Field-level detail for every published file is in <a href="https://github.com/justincgohn/migration-flow-tool/blob/main/docs/data-dictionary.md">docs/data-dictionary.md</a>. Full source addresses are in <a href="https://github.com/justincgohn/migration-flow-tool/blob/main/docs/data-sources.md">docs/data-sources.md</a>. The reasons for each choice are in the decision records in <a href="https://github.com/justincgohn/migration-flow-tool/tree/main/docs/decisions">docs/decisions</a>.</p>
+        <p>The data was built on December 13, 2026. It covers 13 filing-year pairs, from 2011-12 to 2023-24, for 3,144 counties.</p>
+      </div>
+
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">Contents</h2>
+        <ol>
+          <li><a href="#measure">The measure</a></li>
+          <li><a href="#year">The year label</a></li>
+          <li><a href="#classes">Classes</a></li>
+          <li><a href="#income">The income view</a></li>
+          <li><a href="#floor">The per 100 floor</a></li>
+          <li><a href="#limits">Limits</a></li>
+          <li><a href="#geography">County changes</a></li>
+          <li><a href="#sentences">Sentence rules</a></li>
+          <li><a href="#sources">Sources</a></li>
+          <li><a href="#cite">How to cite</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <h2 id="measure">The measure</h2>
+
+        <p>The site asks one question of each county: are households moving into it or out of it, how many, and with how much income?</p>
+
+        <p>The data is the IRS Statistics of Income county-to-county migration files. The IRS compares the address on each return with the address on the same filer's return the year before. A filer whose county changed is a mover. The site calls one return a household and one exemption a person. A return is not the same as a household, and the first limit below says why.</p>
+
+        <p>For a county and a filing-year pair:</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
+        <table class="data-table">
+          <caption>The figures and how each is worked out</caption>
+          <thead>
+            <tr><th scope="col">Figure</th><th scope="col">How it is worked out</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Stayed</th><td>Households that filed in the county both years. This is the IRS non-migrant row, where the county before and after is the same.</td></tr>
+            <tr><th scope="row">Moved in</th><td>Households that filed from the county this year and from another U.S. county the year before. This is the IRS total domestic inflow row.</td></tr>
+            <tr><th scope="row">Moved out</th><td>Households that filed from the county last year and from another U.S. county this year. This is the IRS total domestic outflow row.</td></tr>
+            <tr><th scope="row">Base households</th><td>Stayed plus Moved out. This is the county's filers in the first year.</td></tr>
+            <tr><th scope="row">Net</th><td>Moved in minus Moved out. Above zero, more households arrived than left.</td></tr>
+            <tr><th scope="row">Net per 100 households</th><td>Net ÷ base households × 100. This is the map's first measure and the basis for every ranking.</td></tr>
+            <tr><th scope="row">Income moved in, income moved out</th><td>Adjusted gross income on the total inflow row and on the total outflow row, in dollars. The IRS files give thousands of dollars, and the build converts them.</td></tr>
+            <tr><th scope="row">Net income moved</th><td>Income moved in minus income moved out.</td></tr>
+            <tr><th scope="row">Net income per household</th><td>Net income moved ÷ base households. The map's second measure.</td></tr>
+            <tr><th scope="row">Average income of arrivals, of leavers</th><td>Income moved in ÷ households moved in, and income moved out ÷ households moved out. Not shown when a side has no households.</td></tr>
+            <tr><th scope="row">From abroad</th><td>The IRS foreign inflow row. Shown in the county detail only, and only when the IRS publishes it.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p>Dividing by base households lets a county of 5,000 households sit beside a county of 5 million. Base households, not all residents, is the denominator, because the IRS counts only people who file.</p>
+
+        <p>Dollars are as filed. They are not adjusted for inflation, so a figure from 2011-12 and a figure from 2023-24 are not in the same dollars.</p>
+
+        <h3 id="worked-example">A worked example</h3>
+
+        <p>Take a county with 10,000 households that stayed and 1,000 that moved out, with 1,300 that moved in. Base households are 11,000. Net is 300. Net per 100 households is 300 ÷ 11,000 × 100, or 2.7, which is Strong gain. If the arrivals reported $90 million of income and the leavers $70 million, net income moved is $20 million and net income per household is about $1,800.</p>
+
+        <p>A county can lose households and still gain income. Palm Beach County, Florida, lost 3,968 more households than it gained in 2023-24, yet its arrivals reported about $2 billion more income than its leavers. The households view colors it as a loss and the income view colors it as a gain. Both are right.</p>
+
+        <h2 id="year">The year label</h2>
+
+        <p>A pair is named by its two filing years, such as 2023-24. The IRS compares each filer's address on the 2024 return with the address on the 2023 return. Those returns are for tax years 2023 and 2022. So a pair covers moves made between the two filing seasons.</p>
+
+        <p>The site writes "moves reported in 2023-24 filings". It never says the year a move was made, because the files cannot say. A filer may have moved at any time between the two returns.</p>
+
+        <h2 id="classes">Classes</h2>
+
+        <p>The map puts each county in one of five classes. Both views use the same five colors: brick for a gain, slate for a loss, and a pale neutral for about even. The cut points are fixed for every year, so a color means the same thing in 2011-12 and in 2023-24. A value exactly on a cut goes to the class nearer zero.</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
+        <table class="data-table">
+          <caption>Households view: net households moved in per 100 households</caption>
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Range, as the map legend writes it</th><th scope="col">Rule</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Strong loss</th><td>Strong loss, under −2</td><td>Below −2</td></tr>
+            <tr><th scope="row">Loss</th><td>Loss, −2 to −0.5</td><td>From −2 up to, not including, −0.5</td></tr>
+            <tr><th scope="row">About even</th><td>About even, −0.5 to 0.5</td><td>−0.5 to 0.5, both included</td></tr>
+            <tr><th scope="row">Gain</th><td>Gain, 0.5 to 2</td><td>Above 0.5, up to and including 2</td></tr>
+            <tr><th scope="row">Strong gain</th><td>Strong gain, over 2</td><td>Above 2</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="source-line">Source: IRS Statistics of Income, U.S. Population Migration Data, county-to-county files. Filing years 2011-12 to 2023-24.</p>
+
+        <p>The cuts for the income view are dollars per base household:</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
+        <table class="data-table">
+          <caption>Income view: net income moved per household, in dollars</caption>
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Range, as the map legend writes it</th><th scope="col">Rule</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Strong loss</th><td>Under −$1,000</td><td>Below −$1,000</td></tr>
+            <tr><th scope="row">Loss</th><td>−$1,000 to −$250</td><td>From −$1,000 up to, not including, −$250</td></tr>
+            <tr><th scope="row">About even</th><td>−$250 to $250</td><td>−$250 to $250, both included</td></tr>
+            <tr><th scope="row">Gain</th><td>$250 to $1,000</td><td>Above $250, up to and including $1,000</td></tr>
+            <tr><th scope="row">Strong gain</th><td>Over $1,000</td><td>Above $1,000</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="source-line">Source: IRS Statistics of Income, U.S. Population Migration Data, county-to-county files. Filing years 2011-12 to 2023-24.</p>
+
+        <p>The cuts were checked against 2011-12, 2019-20 and 2023-24. A cut would change only if a class held under 3% or over 60% of counties with data in two or more of those years. Decision record <a href="https://github.com/justincgohn/migration-flow-tool/blob/main/docs/decisions/0001-net-per-100-households.md">0001</a> has the tables.</p>
+
+        <p>A county with no figures for a year is drawn with a diagonal hatch, not a color, and its label says "Not available".</p>
+
+        <h2 id="income">The income view</h2>
+
+        <p>The second map view shows net income moved per household, in dollars. It uses the same colors as the first view. Brick means the county gained income through moves: arrivals reported more income than leavers took. Slate means it lost income. The class labels give amounts.</p>
+
+        <p>Income is adjusted gross income from the second-year return. It is income before deductions. It is not wealth, savings or spending.</p>
+
+        <h2 id="floor">The per 100 floor</h2>
+
+        <p>A small county can show a large figure per 100 households from a few dozen movers. So any list or sentence sorted by a per-household figure uses only counties with 5,000 or more base households, and says so under the list. The ranks and the rank strip use every county with data, because they place one county among all the others. The lists of the biggest gains and losses by number of households need no floor.</p>
+
+        <p>When the all-counties table is sorted by net per 100 households or by income per household, it hides counties under 5,000 base households and says how many it shows.</p>
+
+        <h2 id="limits">Limits</h2>
+
+        <p>The measure is simple on purpose, so anyone can check it. These are the things it leaves out.</p>
+
+        <ul>
+          <li>Tax filers only. Households that do not file are missing. That includes many retirees who live on Social Security alone, and people with very low incomes. A return is not the same as a household: married couples who file separately count twice.</li>
+          <li>Address timing. The address is the one on the return when it was filed. A late filer is counted at the filing addresses. A person who moves twice in a year is counted once.</li>
+          <li>Small flows. The IRS does not publish flows of fewer than 20 households (10 in the first two years). Before 2018-19 it grouped them into other rows; from 2018-19 it leaves them out. The tables show only published flows.</li>
+          <li>Unpublished totals. Some county-years have no published domestic total on one side, or no non-migrant row. This is not new in 2018-19. It was 7 counties in 2011-12 and 12 in 2012-13. From 2013-14 on it is 37 to 74 counties a year, nearly all small. Those county-years are shown as "Not available". The site does not rebuild a total from the rows that are published, because their sum is often zero when the total is withheld. A county with no figures for a year is hatched on the map, left out of ranks and national sums, and named in its detail with a link to the nearest year that has figures.</li>
+          <li>Series breaks. In 2018-19 the IRS changed its disclosure rules. In 2022-23 it improved how it matched returns across years, which added about 5% more matched returns. The time chart marks both. Levels before and after a break are not comparable as if nothing changed.</li>
+          <li>The 2014-15 dip. In the IRS files, about 5.8 million households moved to a different county in 2014-15, against about 7.4 million in 2013-14 and 7.7 million in 2015-16. The fall shows in nearly every state, and the count of base households rises as usual. The data does not say why. The IRS figures for that pair are lower, and the tool shows them as filed. The 2016-17 pair runs the other way, at about 10.2 million, and is also shown as filed.</li>
+          <li>National balance. Each move is one county's arrival and another's departure, so national arrivals and departures should match. The build checks that the two totals agree within 1% for every pair, and stops if they do not. The files omit small flows and include old Connecticut counties, so the match is close but not exact.</li>
+          <li>Adjusted gross income. It is income before deductions, from the second-year return. It is not wealth or spending. Dollars are not adjusted for inflation.</li>
+          <li>County changes. Connecticut, Alaska, South Dakota and Virginia changed their counties. See <a href="#geography">County changes</a>.</li>
+        </ul>
+
+        <p>A county with fewer than 5,000 base households carries a note in its detail, because the IRS publishes few of its flows and its tables are thin.</p>
+
+        <h2 id="geography">County changes</h2>
+
+        <p>The site uses the 2023 county set: 3,144 counties and county equivalents in the 50 states and D.C., with Connecticut's nine planning regions in place of its old counties. The map shapes are the Census Bureau cartographic boundary file for 2023. County names come from the Census Bureau, never from the IRS files.</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
+        <table class="data-table">
+          <caption>How the site handles each county change</caption>
+          <thead>
+            <tr><th scope="col">Change</th><th scope="col">Handling</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Connecticut: 8 old counties through 2020-21, 9 planning regions (09110 to 09190) from 2021-22</th><td>The planning regions are shown from 2021-22. Before that, Connecticut is "Not available", because old counties do not map onto regions. Moves from other counties to an old Connecticut county count in those counties' totals, and the old county is named in their tables with "(former)". It has no flow line and no page.</td></tr>
+            <tr><th scope="row">Alaska: Valdez-Cordova Census Area (02261) split into 02063 and 02066</th><td>02261 appears through 2018-19. The two new areas are "Not available" before 2019-20.</td></tr>
+            <tr><th scope="row">Alaska: Wade Hampton (02270) renamed Kusilvak (02158) in 2014-15</th><td>02270 is recoded to 02158 in every year.</td></tr>
+            <tr><th scope="row">South Dakota: Shannon (46113) renamed Oglala Lakota (46102) in 2014-15</th><td>46113 is recoded to 46102 in every year.</td></tr>
+            <tr><th scope="row">Virginia: Bedford city (51515) joined Bedford County (51019)</th><td>51515 appears through 2012-13. Bedford County (51019) is "Not available" for 2011-12 and 2012-13, rather than carry an overcount that cannot be removed.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p>These old codes are kept as named partners in other counties' tables and have no page of their own:</p>
+        <ul>
+          <li>Valdez-Cordova Census Area, AK (02261), through 2018-19.</li>
+          <li>Connecticut's eight old counties, through 2020-21: Fairfield County (09001), Hartford County (09003), Litchfield County (09005), Middlesex County (09007), New Haven County (09009), New London County (09011), Tolland County (09013) and Windham County (09015).</li>
+          <li>Bedford city, VA (51515), through 2012-13.</li>
+        </ul>
+
+        <p>Any other code in an IRS file that is not in the county set stops the build, so a new change is never dropped without notice.</p>
+
+        <p>The IRS uses 57, 58 and 59 for grouped "Other flows" and 96, 97 and 98 for totals, but only in the state position. In the county position the same numbers are real counties, such as Orange County, CA (06059) and Palm Beach County, FL (12099). The build keeps them.</p>
+
+        <h2 id="sentences">Sentence rules</h2>
+
+        <p>Every sentence on the site is written in the browser by fixed rules from the same figures shown beside it. No AI model writes them. The rules live in one file, <a href="https://github.com/justincgohn/migration-flow-tool/blob/main/site/js/rules.js">site/js/rules.js</a>.</p>
+
+        <h3 id="sentence-direction">Direction</h3>
+        <ul>
+          <li>A net above zero says the county "gained" households. A net below zero says it "lost" them.</li>
+          <li>A county in the About even class reads "about as many households arrived as left".</li>
+          <li>A county's headline follows households, even when income moves the other way. The income sentence follows separately.</li>
+          <li>When the top county has negative net income, the national sentence says leavers took more income than arrivals brought. It never says "bringing".</li>
+        </ul>
+
+        <h3 id="sentence-rounding">Rounding</h3>
+        <ul>
+          <li>Households and people in a sentence: "about" and two significant figures at 100 and up, such as "about 8.6 million". The exact count under 100.</li>
+          <li>Dollars of $1 million and up: two significant figures in millions or billions, with no trailing ".0", such as "$2.1 billion" or "$740 million".</li>
+          <li>Dollars from $10,000 to under $1 million: the nearest $1,000, such as "$112,000".</li>
+          <li>Dollars from $100 to under $10,000: two significant figures, such as "$1,600". Under $100: exact. Dollar text carries no "about".</li>
+          <li>Per 100 households: one decimal under 10, a whole number from 10 up.</li>
+          <li>Tables and figures show whole counts in full.</li>
+        </ul>
+
+        <h3 id="sentence-rank">Rank</h3>
+        <p>The rank sentence says how a county's net per household compares with other counties with data that year. A county with a net gain is compared with counties with a lower figure, and a county with a net loss with counties with a higher one. Percentages are rounded down so the sentence stays true.</p>
+
+        <h3 id="sentence-notes">Notes</h3>
+        <p>The small-county note and the "Not available" sentences are written by the same file. For an unpublished total the sentence reads "The IRS did not publish a total for this county in 2023-24." The tables' "All other places" row is the published total minus the rows shown, so the rows add up to the total.</p>
+
+        <h2 id="sources">Sources</h2>
+
+        <p>All data is public and free to reuse. The build fetches the files with a generic User-Agent and keeps them outside the repository.</p>
+
+        <div class="source-list">
+          <section class="source-item">
+            <h3 class="source-name">U.S. Population Migration Data, county-to-county files</h3>
+            <p class="source-publisher">IRS Statistics of Income</p>
+            <dl class="source-facts">
+              <dt>Link</dt><dd><a href="https://www.irs.gov/statistics/soi-tax-stats-migration-data">irs.gov/statistics/soi-tax-stats-migration-data</a></dd>
+              <dt>Used for</dt><dd>The county inflow and outflow files for each pair: stayed, moved in, moved out, income, people and partner counties</dd>
+              <dt>Data through</dt><dd>2023-24 filings, released November 2026 and retrieved December 13, 2026</dd>
+            </dl>
+          </section>
+          <section class="source-item">
+            <h3 class="source-name">Cartographic boundary file, counties, 2023, 1:20,000,000</h3>
+            <p class="source-publisher">U.S. Census Bureau</p>
+            <dl class="source-facts">
+              <dt>Link</dt><dd><a href="https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_20m.zip">www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_20m.zip</a></dd>
+              <dt>Used for</dt><dd>The county map and county names, with Connecticut as planning regions</dd>
+              <dt>Data through</dt><dd>2023 boundaries</dd>
+            </dl>
+          </section>
+        </div>
+
+        <p>The IRS users guide for each pair describes its files and its disclosure rules:</p>
+        <ul class="guide-list">
+            <li><a href="https://www.irs.gov/pub/irs-soi/1112inpublicmigdoc.pdf">2011-12</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/1213inpublicmigdoc.pdf">2012-13</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/1314inpublicmigdoc.pdf">2013-14</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/1415inpublicmigdoc.pdf">2014-15</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/1516inpublicmigdoc.pdf">2015-16</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/1617inpublicmigdoc.pdf">2016-17</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/1718inpublicmigdoc.pdf">2017-18</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/1819inpublicmigdoc.pdf">2018-19</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/1920inpublicmigdoc.pdf">2019-20</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/2021inpublicmigdoc.pdf">2020-21</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/2122inpublicmigdoc.pdf">2021-22</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/2223inpublicmigdoc.pdf">2022-23</a></li>
+            <li><a href="https://www.irs.gov/pub/irs-soi/2324inpublicmigdoc.pdf">2023-24</a></li>
+        </ul>
+
+        <p>Every chart and table on the main page carries a source line in this form: "Source: IRS Statistics of Income, U.S. Population Migration Data, county-to-county files. Filing years 2011-12 to 2023-24."</p>
+
+        <h2 id="cite">How to cite</h2>
+
+        <p>Use the "Cite this view" box at the foot of the main page. It writes one line for the view on screen, with the county, the filing years, the view if it is not the default, the author and a link that opens the same view. The link always carries the pair, so it shows the same pair after new data is added.</p>
+
+        <p>A county:</p>
+        <blockquote><p>Migration Flow Tool: Collin County, TX, 2023-24 filings. By Justin C Gohn CRE MAI. https://justincgohn.github.io/migration-flow-tool/?county=48085&amp;year=2324</p></blockquote>
+
+        <p>A county in the income view:</p>
+        <blockquote><p>Migration Flow Tool: Palm Beach County, FL, 2023-24 filings, net income per household. By Justin C Gohn CRE MAI. https://justincgohn.github.io/migration-flow-tool/?county=12099&amp;year=2324&amp;view=income</p></blockquote>
+
+        <p>In a link, <code>county</code> is a 5-digit county code, or left out for the nation. <code>year</code> is the pair, such as 2324 for 2023-24. <code>view=income</code> opens the income view. <code>flow=out</code> shows where the county's leavers went instead of where its arrivals came from.</p>
+
+        <p>Older links of the form <code>#collin-county-tx</code> still open the county.</p>
+
+        <p>The "Print or save as PDF" button prints the view on letter paper, with its charts, source lines and the citation. The search box and the buttons are left off the page.</p>
       </div>
     </main>
 
