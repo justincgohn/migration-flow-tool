@@ -1791,7 +1791,7 @@ svg text {
     min-width: 0;
   }
 
-  .detail-figures[data-count="7"] > .figure {
+  .detail-figures:is([data-count="7"], [data-count="8"]) > .figure {
     flex-basis: calc(25% - var(--space-5));
   }
 }

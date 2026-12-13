@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { nationalLede } from "../js/rules.js";
+import { nationalLede, countyHeadline, incomeSentence, rankSentence, notAvailable, smallNote } from "../js/rules.js";
 import * as measure from "../js/measure.js";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
@@ -50,4 +50,72 @@ test("nationalLede matches the real 2023-24 data", () => {
   });
   assert.match(text, /^In 2023-24 filings, about 8\.6 million households/);
   assert.match(text, /Pinal County, AZ gained the most: about 14,000 more households arrived than left, bringing a net \$1\.2 billion of income\.$/);
+});
+
+test("countyHeadline writes a gain", () => {
+  assert.equal(
+    countyHeadline({ name: "Collin County, TX", label: "2023-24", net: 7847, per100: 1.6769, cls: 3 }),
+    "In 2023-24 filings, Collin County, TX gained about 7,800 households from moves within the U.S., 1.7 for every 100 households.",
+  );
+});
+
+test("countyHeadline writes a loss", () => {
+  assert.equal(
+    countyHeadline({ name: "Orange County, CA", label: "2023-24", net: -11245, per100: -0.8311, cls: 1 }),
+    "In 2023-24 filings, Orange County, CA lost about 11,000 households from moves within the U.S., 0.8 for every 100 households.",
+  );
+});
+
+test("countyHeadline writes about even", () => {
+  assert.equal(
+    countyHeadline({ name: "Capitol Planning Region, CT", label: "2023-24", net: -1195, per100: -0.2775, cls: 2 }),
+    "In 2023-24 filings, about as many households arrived in Capitol Planning Region, CT as left: a net loss of about 1,200, 0.3 for every 100 households.",
+  );
+});
+
+test("countyHeadline keeps the sign of households when income is the other way", () => {
+  const t = countyHeadline({ name: "Palm Beach County, FL", label: "2023-24", net: -3968, per100: -0.6, cls: 1 });
+  assert.ok(t.includes("lost about 4,000 households"));
+});
+
+test("countyHeadline never writes NaN", () => {
+  const t = countyHeadline({ name: "X County, TX", label: "2023-24", net: null, per100: null, cls: null });
+  assert.ok(!/NaN|undefined|null/.test(t));
+});
+
+test("incomeSentence", () => {
+  assert.equal(
+    incomeSentence({ avgIn: 98767.7, avgOut: 99514.1 }),
+    "Arrivals reported an average income of $99,000; leavers, $100,000.",
+  );
+  assert.equal(incomeSentence({ avgIn: null, avgOut: 99514.1 }), "Leavers reported an average income of $100,000.");
+  assert.equal(incomeSentence({ avgIn: 98767.7, avgOut: null }), "Arrivals reported an average income of $99,000.");
+  assert.equal(incomeSentence({ avgIn: null, avgOut: null }), "");
+});
+
+test("rankSentence", () => {
+  assert.equal(rankSentence({ pct: 94, cls: 3 }), "That net gain is larger, per household, than in 94% of U.S. counties.");
+  assert.equal(rankSentence({ pct: 80, cls: 1 }), "That net loss is larger, per household, than in 80% of U.S. counties.");
+  assert.equal(rankSentence({ pct: 50, cls: 2 }), "");
+  assert.equal(rankSentence({ pct: null, cls: 3 }), "");
+});
+
+test("detail names the unpublished total", () => {
+  assert.equal(notAvailable({ reason: "unpublished", label: "2023-24" }), "The IRS did not publish a total for this county in 2023-24.");
+  assert.equal(
+    notAvailable({ reason: "connecticut", label: "2019-20" }),
+    "Connecticut is shown by planning region from 2021-22. Earlier IRS files use the old counties, which do not map onto regions.",
+  );
+  assert.equal(notAvailable({ reason: "alaska_split", label: "2011-12" }), "This census area was part of Valdez-Cordova Census Area until 2019-20.");
+  assert.equal(
+    notAvailable({ reason: "bedford", label: "2011-12" }),
+    "Bedford city joined Bedford County in 2013. Years before 2013-14 are not shown.",
+  );
+});
+
+test("smallNote", () => {
+  assert.equal(
+    smallNote({ name: "Loving County, TX" }),
+    "Loving County, TX has fewer than 5,000 households filing. The IRS does not publish small flows, so the tables below are thin.",
+  );
 });
