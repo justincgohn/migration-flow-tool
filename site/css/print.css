@@ -172,9 +172,9 @@ main > .cite-box {
   display: inline !important;
 }
 
-/* Key figures on the printed page: three across. Six fill two rows, seven
-   put jobs alone on top (from base.css), and five use two
-   columns under that top figure. */
+/* Key figures on the printed page: three across. Six fill two rows. Seven put
+   the first figure alone on top (from base.css), and five use two columns
+   under that top figure. */
 .detail-figures {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

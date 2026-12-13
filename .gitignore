@@ -8,7 +8,7 @@ data/raw/
 *.swp
 *.swo
 
-# Sensitive files — never commit credentials
+# Sensitive files: never commit credentials
 .env
 .env.*
 *.key
@@ -25,6 +25,3 @@ service-account*.json
 .pytest_cache/
 __pycache__/
 *.pyc
-
-# Working notes, never committed
-.superpowers/

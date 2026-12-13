@@ -98,7 +98,7 @@ The measure is simple on purpose, so anyone can check it. These are the things i
 
 - Series breaks. In 2018-19 the IRS changed its disclosure rules. In 2022-23 it improved how it matched returns across years, which added about 5% more matched returns. The time chart marks both. Levels before and after a break are not comparable as if nothing changed.
 
-- The 2014-15 dip. In the IRS files, about 5.8 million households moved to a different county in 2014-15, against about 7.4 million in 2013-14 and 7.7 million in 2015-16. The fall shows in nearly every state, and the count of base households rises as usual. The data does not say why. The IRS figures for that pair are lower, and the tool shows them as filed. The 2016-17 pair runs the other way, at about 10.2 million, and is also shown as filed.
+- The 2014-15 dip. In the IRS files, about 5.8 million households moved to a different county in 2014-15, summed over counties with published totals, against about 7.4 million in 2013-14 and 7.7 million in 2015-16. The fall shows in nearly every state, and the count of base households rises as usual. The data does not say why. The 2016-17 pair runs the other way, at about 10.2 million, and is also shown as filed.
 
 - National balance. Each move is one county's arrival and another's departure, so national arrivals and departures should match. The build checks that the two totals agree within 1% for every pair, and stops if they do not. The files omit small flows and include old Connecticut counties, so the match is close but not exact.
 

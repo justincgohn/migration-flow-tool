@@ -1,5 +1,5 @@
 // Shared chart helpers: motion, resize, print width, axis labels, label
-// spacing. Copied from Building Gap's charts/common.js; the axis label is
+// spacing. Part of the house kit; the axis label is
 // a count of people here, with a true minus sign.
 
 const reduce = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
