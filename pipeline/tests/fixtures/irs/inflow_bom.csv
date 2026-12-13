@@ -1,0 +1,21 @@
+﻿y2_statefips,y2_countyfips,y1_statefips,y1_countyfips,y1_state,y1_countyname,n1,n2,agi
+01,000,97,000,AL,Alabama Total Migration-US,113093,235901,4500247
+01,001,96,000,AL,Autauga County Total Migration-US and Foreign,2162,4585,152565
+01,001,97,000,AL,Autauga County Total Migration-US,2131,4493,149438
+01,001,97,001,AL,Autauga County Total Migration-Same State,900,1900,60000
+01,001,97,003,AL,Autauga County Total Migration-Different State,1231,2593,89438
+01,001,98,000,AL,Autauga County Total Migration-Foreign,31,62,1500
+01,001,01,001,AL,Autauga County Non-migrants,20000,45000,1000000
+01,001,01,003,AL,Baldwin County,100,200,5000
+01,001,13,121,GA,Fulton County,50,90,3000
+01,001,06,059,CA,Orange County,40,80,4000
+01,001,01,005,AL,Barbour County,-1,-1,-1
+01,001,57,005,AL,Other flows - Foreign,12,20,700
+01,001,58,000,AL,Other flows - Same State,15,30,800
+01,001,59,000,AL,Other flows - Different State,17,33,900
+06,059,96,000,CA,Orange County Total Migration-US and Foreign,5000,9000,300000
+06,059,06,059,CA,Orange County Non-migrants,90000,200000,9000000
+06,059,12,099,FL,Palm Beach County,77,150,6500
+18,097,97,000,IN,Marion County Total Migration-US,3000,6000,200000
+18,097,18,097,IN,Marion County Non-migrants,80000,180000,7000000
+18,097,06,059,CA,Orange County,60,110,5200

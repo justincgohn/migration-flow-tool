@@ -1,0 +1,6 @@
+y1_statefips,y1_countyfips,y2_statefips,y2_countyfips,y2_state,y2_countyname,n1,n2,agi
+01,001,97,000,AL,Autauga County Total Migration-US,1890,3946,133110
+01,001,01,001,AL,Autauga County Non-migrants,20000,45000,1000000
+01,001,13,121,GA,Fulton County,25,50,2000
+06,059,97,000,CA,Orange County Total Migration-US,4000,8000,250000
+06,059,06,059,CA,Orange County Non-migrants,90000,200000,9000000
