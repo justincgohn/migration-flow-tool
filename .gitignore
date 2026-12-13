@@ -19,3 +19,12 @@ credentials*.json
 token*.json
 secrets.toml
 service-account*.json
+
+# Python tooling
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Working notes, never committed
+.superpowers/
