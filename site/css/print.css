@@ -175,8 +175,8 @@ main > .cite-box {
 /* Key figures on the printed page: three across. Six fill two rows, seven
    put jobs alone on top (from base.css), and five use two
    columns under that top figure. */
-.detail-figures[data-count="5"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.detail-figures {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* A printed detail is the detail alone: the national lede, the county map
@@ -232,6 +232,23 @@ main:has(#detail:not([hidden])) > #lists {
 
 .detail-flows {
   grid-template-columns: minmax(0, 1fr);
+}
+
+.flow-table,
+.flow-host {
+  max-width: 100%;
+  table-layout: fixed;
+  font-size: 9pt;
+}
+
+.flow-table th,
+.flow-table td {
+  overflow-wrap: anywhere;
+}
+
+.rank-box,
+.rank-box svg {
+  max-width: 100%;
 }
 
 .detail-name {

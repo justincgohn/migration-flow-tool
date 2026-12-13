@@ -127,7 +127,7 @@ export function draw(el, opts, { animate = true } = {}) {
 
   const ROW = 14;
   const left = income ? 52 : 44;
-  const right = 22;
+  const right = 14;
   const plotW = width - left - right;
   const x = d3.scaleLinear().domain([0, last]).range([0, plotW]);
   const xOf = (pair) => x(years.indexOf(pair));
@@ -176,6 +176,9 @@ export function draw(el, opts, { animate = true } = {}) {
   const ticks = years.map((_, i) => i).filter((i) => i % every === 0);
   g.select("g.x").attr("transform", `translate(0,${plotH})`)
     .call(d3.axisBottom(x).tickValues(ticks).tickFormat((i) => pairLabel(years[i])).tickSizeOuter(0).tickPadding(6));
+  // Keep the end labels inside the chart: the first starts at the axis, the last ends at the plot edge.
+  const xt = g.select("g.x").selectAll("text");
+  xt.attr("text-anchor", (d) => (d === ticks[ticks.length - 1] ? "end" : d === ticks[0] ? "start" : "middle"));
 
   let row = -(margin.top - 12);
   const placed = notes.map((d) => {

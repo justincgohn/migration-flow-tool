@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { flowRows, figureItems, partnerLabel, nearestYear, rankPct, summary } from "../js/detail.js";
+import { flowRows, figureItems, partnerLabel, nearestYear, rankPct, rankTitle, summary } from "../js/detail.js";
 import { derive, at } from "../js/measure.js";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
@@ -122,4 +122,18 @@ test("summary on real data: Roberts has the small-numbers note", () => {
   assert.equal(s.available, true);
   assert.equal(s.notes.length, 1);
   assert.match(s.notes[0], /^Roberts County, TX has fewer than 5,000 households filing/);
+});
+
+test("rankTitle counts from the county's own side", () => {
+  const r = { rank: 3, of: 11, pct: 80 };
+  assert.equal(rankTitle("A County, TX", r, 3), "A County, TX ranks 3rd of 11 counties by net households per 100 households.");
+  assert.equal(rankTitle("A County, TX", r, 1), "A County, TX has the 9th largest loss of 11 counties, by net households per 100 households.");
+  assert.equal(rankTitle("A County, TX", r, 2), "A County, TX is near the middle of 11 counties by net households per 100 households.");
+});
+
+test("rankTitle on real data: Palm Beach 2023-24 has about the 677th largest loss", () => {
+  const core = read("../data/counties.json");
+  const meta = read("../data/meta.json");
+  const s = summary({ counties: core, meta, fips: "12099", year: "2324" });
+  assert.match(rankTitle(s.name, s.r, s.cls), /^Palm Beach County, FL has the 677th largest loss of 3,084 counties, /);
 });

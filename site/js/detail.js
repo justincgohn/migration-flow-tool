@@ -124,6 +124,20 @@ export function rankPct(r, cls) {
   return cls >= 3 ? r.pct : ((r.rank - 1) / (r.of - 1)) * 100;
 }
 
+/**
+ * The title of "Where it ranks", counted from the county's own side. r is
+ * measure.rank's result (rank 1 = highest net per 100 households). A gain
+ * ranks from the top; a loss counts from the most negative end; class 2 is
+ * near the middle.
+ */
+export function rankTitle(name, r, cls) {
+  const of = WHOLE.format(r.of);
+  const tail = "by net households per 100 households.";
+  if (cls === 2) return `${name} is near the middle of ${of} counties ${tail}`;
+  if (cls <= 1) return `${name} has the ${format.ordinal(r.of - r.rank + 1)} largest loss of ${of} counties, ${tail}`;
+  return `${name} ranks ${format.ordinal(r.rank)} of ${of} counties ${tail}`;
+}
+
 /** The title of "Moves over time", from the rows historyRows gives. */
 export function historyTitle(name, rows) {
   const shown = rows.filter((r) => isNum(r.net));
@@ -426,9 +440,9 @@ function drawRank(state, ctx, s, animate) {
   const r = s.available ? s.r : null;
   rankX.section.hidden = !r || r.of < 2;
   if (rankX.section.hidden) return;
-  rankX.title.textContent = `${s.name} ranks ${format.ordinal(r.rank)} of ${WHOLE.format(r.of)} counties by net households per 100 households.`;
+  rankX.title.textContent = rankTitle(s.name, r, s.cls);
   rankX.dek.textContent = `Each dot is one of the ${WHOLE.format(r.of)} counties with figures for ${s.label}, placed by net households per 100 households. Counties that lose households are left of zero, counties that gain are right of it.`;
-  const label = `Strip chart of net households per 100 households for ${WHOLE.format(r.of)} counties in ${s.label}. ${s.name} is at ${format.signedPer100(values.get(fips))}, ${format.ordinal(r.rank)} from the top.`;
+  const label = `Strip chart of net households per 100 households for ${WHOLE.format(r.of)} counties in ${s.label}. ${s.name} is at ${format.signedPer100(values.get(fips))}, ${s.cls <= 1 ? `${format.ordinal(r.of - r.rank + 1)} largest loss` : `${format.ordinal(r.rank)} from the top`}.`;
   strip.draw(rankX.chart, { values, key: fips, name: labelFor(state.county), label }, { animate });
 }
 

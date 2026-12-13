@@ -1776,34 +1776,23 @@ svg text {
   margin-bottom: 0;
 }
 
-/* The key figures come in 5, 6 or 7. Every row is full. Wide screens put
-   5 or 6 in one row, and 7 as 4 over 3. Narrower screens use two columns,
-   and an odd count puts the first figure (households) alone across the
-   top, so no figure sits alone at the bottom. */
-@media (min-width: 60rem) {
+/* The key figures wrap on their own: as many columns as fit, never fewer
+   than 10.5rem each, so no two values touch. On phones the shared two-column
+   rule applies. Values are a step smaller than the national figures so a
+   dollar amount fits its column. */
+@media (min-width: 40rem) {
   .detail-figures {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .detail-figures > .figure {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  .detail-figures:is([data-count="7"], [data-count="8"]) > .figure {
-    flex-basis: calc(25% - var(--space-5));
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   }
 }
 
-@media (max-width: 59.99rem) {
-  .detail-figures {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.detail-figures .figure {
+  min-width: 0;
+}
 
-  .detail-figures:is([data-count="5"], [data-count="7"]) > .figure:first-child {
-    grid-column: 1 / -1;
-  }
+.detail-figures .figure-value {
+  font-size: var(--step-1);
+  overflow-wrap: anywhere;
 }
 
 .detail-figures-source {
