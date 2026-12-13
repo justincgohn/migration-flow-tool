@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import io
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, NamedTuple
@@ -66,7 +67,7 @@ def parse(text: str, side: Side) -> list[Row]:
 
     AGI is in dollars (the files give thousands).
     """
-    reader = csv.reader(text.splitlines())
+    reader = csv.reader(io.StringIO(text, newline=""))
     header = next(reader, None)
     if header is None:
         raise ValueError(f"IRS {side}flow file is empty")

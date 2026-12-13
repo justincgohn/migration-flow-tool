@@ -108,3 +108,16 @@ def test_bad_header_stops():
     text = "y2_statefips,y2_countyfips,y1_statefips,y1_countyfips,y1_state,y1_countyname,n1,n2,agi_x\n"
     with pytest.raises(ValueError, match="agi"):
         irs.parse(text, "in")
+
+
+def test_control_bytes_in_names_do_not_split_rows():
+    raw = (
+        b"y2_statefips,y2_countyfips,y1_statefips,y1_countyfips,y1_state,y1_countyname,n1,n2,agi\n"
+        b"02,013,02,016,AK,Aleutians \xc3\x85 West,12,34,56\n"
+        b"02,013,02,013,AK,Non-migrants,100,200,300\n"
+    )
+    rows = irs.parse(irs.decode(raw), "in")
+    assert rows == [
+        irs.Row("02013", "02016", 12, 34, 56000),
+        irs.Row("02013", "02013", 100, 200, 300000),
+    ]
