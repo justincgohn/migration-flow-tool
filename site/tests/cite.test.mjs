@@ -29,15 +29,15 @@ test("line cites a county and the nation, and always names the year", () => {
   const url = "https://justincgohn.github.io/migration-flow-tool/";
   assert.equal(
     cite.line({ fips: "48085", name: "Collin County, TX", year: "2324", view: "households", flow: "in" }),
-    `Migration Flow Tool: Collin County, TX, moves reported in 2023-24 filings. ${by} ${url}?county=48085&year=2324`,
+    `Migration Flow Tool: Collin County, TX, 2023-24 filings. ${by} ${url}?county=48085&year=2324`,
   );
   assert.equal(
     cite.line({ fips: "48085", name: "Collin County, TX", year: "1920", view: "income", flow: "out" }),
-    `Migration Flow Tool: Collin County, TX, moves reported in 2019-20 filings, net income per household. ${by} ${url}?county=48085&year=1920&view=income&flow=out`,
+    `Migration Flow Tool: Collin County, TX, 2019-20 filings, net income per household. ${by} ${url}?county=48085&year=1920&view=income&flow=out`,
   );
   assert.equal(
     cite.line({ name: "United States", year: "2324" }),
-    `Migration Flow Tool: United States, moves reported in 2023-24 filings. ${by} ${url}?year=2324`,
+    `Migration Flow Tool: United States, 2023-24 filings. ${by} ${url}?year=2324`,
   );
 });
 

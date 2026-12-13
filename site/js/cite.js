@@ -35,7 +35,7 @@ function link(view) {
 // view: {fips, name, year (a pair like "2324"), view, flow}.
 export function line(view) {
   const scope = view.view === "income" ? ", net income per household" : "";
-  return `${SITE_TITLE}: ${view.name}, moves reported in ${pairLabel(view.year)} filings${scope}. By ${BYLINE}. ${link(view)}`;
+  return `${SITE_TITLE}: ${view.name}, ${pairLabel(view.year)} filings${scope}. By ${BYLINE}. ${link(view)}`;
 }
 
 // Fill a .source-line element.
