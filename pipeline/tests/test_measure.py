@@ -130,5 +130,5 @@ def test_top_flows_exclude_self_tie_by_fips_keep_legacy():
         ["51515", 50, 90, 7],
         ["46102", 15, 28, 150],
     ]
-    assert measure.top_flows(cy(partners=partners), "1213", S, n=2)[0][0] == "48113"
-    assert len(measure.top_flows(cy(partners=partners), "1213", S, n=2)) == 2
+    assert measure.top_flows(cy(partners=partners), "1213", S, n=2, subject="48085")[0][0] == "48113"
+    assert len(measure.top_flows(cy(partners=partners), "1213", S, n=2, subject="48085")) == 2
