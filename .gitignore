@@ -22,3 +22,10 @@ service-account*.json
 .pytest_cache/
 __pycache__/
 *.pyc
+
+# Build notes, kept on this Mac only
+CLAUDE.md
+spec.md
+docs/plans/
+docs/specs/
+.superpowers/

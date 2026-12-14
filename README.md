@@ -14,7 +14,7 @@ The map shows two views: net households moved in per 100 households, and net inc
 - `site/`: the published site. Plain HTML, CSS and ES modules. D3 and topojson-client are copied into `site/vendor/`. There is no build step and nothing loads from another host.
 - `site/data/`: the published JSON files. Field detail is in [docs/data-dictionary.md](docs/data-dictionary.md).
 - `site/tests/`: browser-side tests, run with Node.
-- `docs/`: [specs](docs/specs/), [plans](docs/plans/), [decision records](docs/decisions/), [data sources](docs/data-sources.md), the [data dictionary](docs/data-dictionary.md) and the [methodology](docs/methodology.md).
+- `docs/`: [decision records](docs/decisions/), [data sources](docs/data-sources.md), the [data dictionary](docs/data-dictionary.md) and the [methodology](docs/methodology.md).
 - `.github/workflows/pages.yml`: publishes `site/`, without `site/tests`, to GitHub Pages.
 
 ## Build the data
